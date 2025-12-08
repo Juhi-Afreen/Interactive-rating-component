@@ -1,0 +1,160 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Overpass", sans-serif;
+}
+
+body {
+  background-color: hsl(216, 12%, 8%);
+  color: hsl(0, 100%, 100%);
+  font-size: 15px;
+  font-weight: 400;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 24px;
+}
+
+.card {
+  background: radial-gradient(circle at top, hsl(213, 19%, 18%) 50%, hsl(216, 12%, 12%));
+  border-radius: 15px;
+  width: clamp(327px, 90vw, 412px);
+  height: auto;
+  padding: clamp(24px, 5vw, 36px);
+  margin: clamp(25px, 5vw, 50px) 0;
+}
+.card .icon-star {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: clamp(40px, 10vw, 48px);
+  height: clamp(40px, 10vw, 48px);
+  background-color: rgba(149.328, 158.0082, 171.972, 0.1);
+  border-radius: 50%;
+}
+.card .icon-star img {
+  width: clamp(14px, 3vw, 17px);
+  height: clamp(14px, 3vw, 16px);
+}
+.card h1 {
+  margin: 1rem 0 1rem 0;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 1.75rem);
+}
+.card p {
+  color: hsl(217, 12%, 63%);
+  line-height: 1.5;
+  font-weight: 400;
+  font-size: clamp(0.875rem, 2vw, 0.9375rem);
+}
+.card .rating-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(8px, 3vw, 16px);
+  margin: 32px 0;
+}
+.card .rating-container .rating-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 51px;
+  border-radius: 50%;
+  background-color: hsl(213, 19%, 18%);
+  color: hsl(217, 12%, 63%);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-size: clamp(0.875rem, 2vw, 0.9375rem);
+}
+.card .rating-container .rating-button:hover {
+  background-color: hsl(25, 97%, 53%);
+  color: hsl(0, 100%, 100%);
+}
+.card .rating-container .rating-button.selected {
+  background-color: hsl(217, 12%, 63%);
+  color: hsl(0, 100%, 100%);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: clamp(0.75rem, 2vw, 0.875rem) 0;
+  background-color: hsl(25, 97%, 53%);
+  color: hsl(0, 100%, 100%);
+  font-weight: 700;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: clamp(0.875rem, 2vw, 0.9375rem);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.submit-btn:hover {
+  background-color: hsl(0, 100%, 100%);
+  color: hsl(25, 97%, 53%);
+}
+.submit-btn:disabled {
+  background-color: hsla(25, 97%, 53%, 0.5);
+  cursor: not-allowed;
+}
+
+.thank-you-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.selection-result {
+  display: inline-block;
+  padding: 8px 20px;
+  background-color: hsla(216, 12%, 8%, 0.2);
+  color: hsl(25, 97%, 53%);
+  border-radius: 22.5px;
+  font-size: 15px;
+  margin: 24px 0 32px 0;
+}
+
+.rating-state,
+.thank-you-state {
+  display: none;
+}
+
+.rating-state.active,
+.thank-you-state.active {
+  display: block;
+}
+
+.card.thank-you {
+  text-align: center;
+}
+
+.thank-you-text {
+  text-align: center;
+}
+
+.thank-you-state h1 {
+  margin-bottom: 16px;
+}
+
+.attribution {
+  text-align: center;
+  color: hsl(0, 100%, 100%);
+  font-size: clamp(0.625rem, 1.5vw, 0.6875rem);
+}
+.attribution a {
+  color: hsl(0, 100%, 100%);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+.attribution a:hover {
+  color: hsl(25, 97%, 53%);
+}
+
+/*# sourceMappingURL=style.css.map */

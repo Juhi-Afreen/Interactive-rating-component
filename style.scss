@@ -1,0 +1,202 @@
+// Colors
+
+$primary-orange-500: hsl(25, 97%, 53%);
+$white: hsl(0, 100%, 100%);
+$grey-500: hsl(217, 12%, 63%);
+$grey-900: hsl(213, 19%, 18%);
+$grey-950: hsl(216, 12%, 8%);
+
+// Font
+
+$font-family: 'Overpass', sans-serif;
+$font-size: 15px;
+$font-weight-normal: 400;
+$font-weight-bold: 700;
+
+// Breakpoints
+
+$breakpoint-mobile: 375px;
+$breakpoint-desktop: 1440px;
+$breakpoint-tablet: 768px;
+
+//spacing
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xll: 36px;
+$spacing-xxl: 48px;
+
+@use "sass:color";
+
+@mixin flex-center {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
+
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+   font-family: $font-family;
+}
+
+body {
+   background-color: $grey-950;
+   color: $white;
+   font-size: $font-size;
+   font-weight: $font-weight-normal;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   height: 100vh;
+   padding: $spacing-lg;
+}
+
+.card {
+   background: radial-gradient(circle at top, $grey-900 50%, hsl(216, 12%, 12%));
+   border-radius: 15px;
+   width: clamp(327px, 90vw, 412px);
+   height: auto;
+   padding: clamp($spacing-lg, 5vw, $spacing-xll);
+   margin: clamp(25px, 5vw, 50px) 0;
+
+   .icon-star {
+      @include flex-center;
+      width: clamp(40px, 10vw, 48px);
+      height: clamp(40px, 10vw, 48px);
+      background-color: rgba($grey-500, 0.1);
+      border-radius: 50%;
+
+      img {
+         width: clamp(14px, 3vw, 17px);
+         height: clamp(14px, 3vw, 16px);
+      }
+   }
+
+   h1 {
+      margin: 1rem 0 1rem 0;
+      font-weight: $font-weight-bold;
+      font-size: clamp(1.5rem, 4vw, 1.75rem);
+   }
+
+   p {
+      color: $grey-500;
+      line-height: 1.5;
+      font-weight: $font-weight-normal;
+      font-size: clamp(0.875rem, 2vw, 0.9375rem);
+   }
+
+   .rating-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: clamp($spacing-sm, 3vw, $spacing-md);
+      margin: $spacing-xl 0;
+
+      .rating-button {
+         @include flex-center;
+         aspect-ratio: 1;
+         width: 100%;
+         max-width: 51px;
+         border-radius: 50%;
+         background-color: $grey-900;
+         color: $grey-500;
+         font-weight: $font-weight-bold;
+         cursor: pointer;
+         transition: background-color 0.3s ease, color 0.3s ease;
+         font-size: clamp(0.875rem, 2vw, 0.9375rem);
+
+         &:hover {
+            background-color: $primary-orange-500;
+            color: $white;
+         }
+
+         &.selected {
+            background-color: $grey-500;
+            color: $white;
+         }
+      }
+   }
+}
+
+.submit-btn {
+   width: 100%;
+   padding: clamp(0.75rem, 2vw, 0.875rem) 0;
+   background-color: $primary-orange-500;
+   color: $white;
+   font-weight: $font-weight-bold;
+   border: none;
+   border-radius: 25px;
+   cursor: pointer;
+   font-size: clamp(0.875rem, 2vw, 0.9375rem);
+   letter-spacing: 1.5px;
+   text-transform: uppercase;
+   transition: background-color 0.3s ease, color 0.3s ease;
+
+   &:hover {
+      background-color: $white;
+      color: $primary-orange-500;
+   }
+
+   &:disabled {
+      background-color: color.adjust($primary-orange-500, $alpha: -0.5);
+      cursor: not-allowed;
+   }
+}
+
+.thank-you-illustration {
+   @include flex-center;
+   margin-bottom: $spacing-xl;
+}
+
+.selection-result {
+   display: inline-block;
+   padding: 8px 20px;
+   background-color: color.adjust($grey-950, $alpha: -0.8);
+   color: $primary-orange-500;
+   border-radius: 22.5px;
+   font-size: 15px;
+   margin: 24px 0 32px 0;
+}
+
+.rating-state,
+.thank-you-state {
+   display: none;
+}
+
+.rating-state.active,
+.thank-you-state.active {
+   display: block;
+}
+
+.card.thank-you {
+   text-align: center;
+}
+
+.thank-you-text {
+   text-align: center;
+}
+
+.thank-you-state h1 {
+   margin-bottom: 16px;
+}
+
+
+.attribution {
+   text-align: center;
+   color: $white;
+   font-size: clamp(0.625rem, 1.5vw, 0.6875rem);
+
+   a {
+      color: $white;
+      text-decoration: none;
+      font-weight: $font-weight-bold;
+      transition: color 0.3s ease;
+
+      &:hover {
+         color: $primary-orange-500;
+      }
+   }
+}
